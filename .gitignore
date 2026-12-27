@@ -2,3 +2,5 @@ _del.log
 _auth*.log
 *.log
 admin_password_initial.txt
+.wrangler/
+login_url.txt
