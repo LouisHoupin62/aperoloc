@@ -13,7 +13,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta name="theme-color" content="#fbf6ec">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,7 +57,7 @@
       <a href="#contact">Contact</a>
       <a class="lang-switch" href="en/index.html" title="Version française / English version">EN</a>
     </nav>
-    <a class="btn btn--navy header-cta" href="mailto:aperoloc@gmail.com?subject=Demande%20de%20devis%20Ap%C3%A9ro%27Loc">Demande de devis</a>
+    <a class="btn btn--navy header-cta" href="devis.html">Demande de devis</a>
   </div>
 </header>
 
@@ -219,7 +219,7 @@
           <li>Punch et boissons : sur devis obligatoire</li>
           <li>Livraison : option à 0,50 €/km (aller-retour)</li>
         </ul>
-        <a class="btn btn--ghost" href="mailto:aperoloc@gmail.com?subject=Demande%20de%20devis%20-%20Location%20%C3%A0%20l'unit%C3%A9">Demander un devis</a>
+        <a class="btn btn--ghost" href="devis.html">Demander un devis</a>
       </article>
       <article class="offre offre--star reveal">
         <span class="offre__badge">La plus demandée</span>
@@ -231,7 +231,7 @@
           <li>Idéale pour un apéritif dinatoire</li>
           <li>Livraison : option à 0,50 €/km (aller-retour)</li>
         </ul>
-        <a class="btn btn--grad" href="mailto:aperoloc@gmail.com?subject=Demande%20de%20devis%20-%20Formule%20compl%C3%A8te%2070%E2%82%AC">Demander un devis</a>
+        <a class="btn btn--grad" href="devis.html">Demander un devis</a>
       </article>
       <article class="offre reveal">
         <h3>Formule complète 2</h3>
@@ -242,7 +242,7 @@
           <li>Punch 20 L et plus : sur devis</li>
           <li><strong>Livraison offerte</strong> jusqu'à 50 km</li>
         </ul>
-        <a class="btn btn--ghost" href="mailto:aperoloc@gmail.com?subject=Demande%20de%20devis%20-%20Formule%20compl%C3%A8te%202">Demander un devis</a>
+        <a class="btn btn--ghost" href="devis.html">Demander un devis</a>
       </article>
     </div>
     <p class="note reveal"><strong>Caution</strong> : chèque non encaissé de 150 € par fontaine et 40 € par mange-debout, restitué après contrôle.<br>
@@ -311,20 +311,29 @@
       </div>
     </div>
     <div class="zone__art" aria-hidden="true">
-      <svg viewBox="0 0 420 240">
-        <path d="M0 170 C 70 150 120 175 190 160 S 330 140 420 158 L 420 240 L 0 240 Z" fill="#243453"/>
-        <path d="M0 178 C 70 158 120 183 190 168 S 330 148 420 166" fill="none" stroke="#ffd98a" stroke-width="2" opacity=".5"/>
-        <!-- phare -->
-        <rect x="285" y="92" width="26" height="66" rx="4" fill="#ffffff"/>
-        <rect x="281" y="82" width="34" height="14" rx="4" fill="#e23b2e"/>
-        <rect x="290" y="66" width="16" height="16" rx="4" fill="#ffd98a"/>
-        <path d="M298 74 l -46 -18 m 46 18 l 46 -18" stroke="#ffd98a" stroke-width="3" opacity=".8"/>
-        <rect x="277" y="156" width="42" height="8" rx="4" fill="#ffffff"/>
-        <!-- vagues -->
-        <path d="M40 200 q 12 -10 24 0 t 24 0 t 24 0" fill="none" stroke="#8fa0bf" stroke-width="3" opacity=".7"/>
-        <path d="M220 214 q 12 -10 24 0 t 24 0" fill="none" stroke="#8fa0bf" stroke-width="3" opacity=".5"/>
+      <svg viewBox="0 0 420 240" fill="none">
+        <!-- palmier en coin, comme la maquette -->
+        <g stroke="#5aa86b" stroke-width="3" stroke-linecap="round">
+          <path d="M18 236 q 10 -34 34 -52"/>
+          <path d="M46 190 q -22 -8 -38 2 m38 -2 q 2 -20 -10 -30 m10 30 q 20 -12 36 -6 m-36 6 q 12 -18 30 -18 m-30 18 q -4 -22 8 -34"/>
+        </g>
+        <!-- côte qui descend vers le large, traits blancs -->
+        <path d="M0 62 C 70 70 120 96 190 116 S 310 140 420 128" stroke="#ffffff" stroke-width="2.5" opacity=".9"/>
+        <path d="M0 92 C 80 102 140 124 210 138 S 330 156 420 146" stroke="#ffffff" stroke-width="2" opacity=".65"/>
+        <path d="M40 126 C 120 136 190 152 260 160 S 370 170 420 164" stroke="#ffffff" stroke-width="1.6" opacity=".4"/>
+        <!-- falaise + phare au loin -->
+        <g stroke="#ffffff" stroke-width="2.2" stroke-linecap="round">
+          <path d="M318 118 l 0 -34 m 14 34 l 0 -34"/>
+          <path d="M314 84 h 22 M316 76 h 18 M318 76 q 4 -12 9 0 h -9" />
+          <path d="M325 70 l 0 -6 m -12 4 l -10 -6 m 22 6 l 10 -6" opacity=".9"/>
+        </g>
+        <!-- point de localisation -->
+        <g transform="translate(34 30)">
+          <path d="M14 2 C 6 2 0 8 0 16 c 0 10 14 26 14 26 s 14 -16 14 -26 C 28 8 22 2 14 2 Z" fill="#f7941d"/>
+          <circle cx="14" cy="16" r="6" fill="#1e2a44"/>
+        </g>
       </svg>
-    </div>
+      </div>
   </div>
 </section>
 
@@ -335,7 +344,7 @@
       <h2>Parlons de votre événement</h2>
       <p>Devis gratuit et rapide&nbsp;: dites-nous la date, le lieu et le nombre d'invités, on s'occupe du reste.</p>
       <div class="actions">
-        <a class="btn btn--grad" href="mailto:aperoloc@gmail.com?subject=Demande%20de%20devis%20Ap%C3%A9ro%27Loc">Demander un devis gratuit</a>
+        <a class="btn btn--grad" href="devis.html">Demander un devis gratuit</a>
         <a class="btn btn--navy" href="tel:+33771106710">07 71 10 67 10</a>
       </div>
     </div>
@@ -386,6 +395,6 @@
   </a>
 </div>
 
-<script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/main.js?v=3"></script>
 </body>
 </html>

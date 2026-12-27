@@ -46,6 +46,47 @@
     while (clone.firstChild) track.appendChild(clone.firstChild);
   }
 
+  /* ---------- Formulaire de devis (comme la box : envoi plateforme, secours mailto) ---------- */
+  var form = document.getElementById("devisform");
+  if (form && !form.dataset.go) {
+    form.dataset.go = "1";
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var d = {};
+      new URLSearchParams(new FormData(form)).forEach(function (v, k) { d[k] = v; });
+      if (!d.first1 || !d.last1 || (!d.phone && !d.email)) {
+        alert(form.dataset.lang === "en"
+          ? "Please fill in first name, last name and phone (or email)."
+          : "Merci d'indiquer prénom, nom et téléphone (ou e-mail).");
+        return;
+      }
+      var btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      var ok = function () {
+        form.innerHTML = '<div class="devis-ok"><div class="tick">✓</div>' +
+          (form.dataset.lang === "en"
+            ? "<p><b>Thank you!</b></p><p>Your request is on its way — we'll get back to you personally very soon, usually within 24h.</p>"
+            : "<p><b>Merci !</b></p><p>Votre demande est bien partie — on vous répond personnellement très vite, en général sous 24&nbsp;h.</p>") +
+          '<p class="mut" style="margin-top:.8rem;font-size:.85rem">' +
+          (form.dataset.lang === "en" ? "Event coming up soon? A WhatsApp goes even faster." : "Votre événement est proche ? Un WhatsApp va encore plus vite.") +
+          ' <a href="https://wa.me/33771106710">WhatsApp</a></p></div>';
+      };
+      var mailtoFallback = function () {
+        var sujet = form.dataset.lang === "en" ? "Quote request" : "Demande de devis Apéro'Loc";
+        var corps = Object.keys(d).filter(function (k) { return ["first1", "last1", "phone", "email", "date", "lieu", "convives", "message"].indexOf(k) >= 0; })
+          .map(function (k) { return k + " : " + d[k]; }).join("\n");
+        window.location.href = "mailto:aperoloc@gmail.com?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(corps);
+        ok();
+      };
+      fetch("https://gerer.aperoloc.fr/devis", {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: new URLSearchParams(d).toString()
+      }).then(ok).catch(mailtoFallback);
+    });
+  }
+
   /* ---------- Révélations au scroll ---------- */
   var els = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
