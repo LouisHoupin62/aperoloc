@@ -207,7 +207,7 @@ export default {
       if (method === "POST" && p === "/deconnexion") return redir("/login", clearCookie);
 
       /* --- connexion --- */
-      if (p === "/login") {
+      if (p === "/login" && method !== "POST") {
         if (!user) {
           return html(layout("Connexion", `<div class="card" style="max-width:400px;margin:3rem auto">
 <h1>Connexion</h1>
@@ -258,7 +258,7 @@ export default {
 </div>
 <div class="card"><h2>Derniers devis</h2><table><tr><th>Réf</th><th>Client</th><th>Total</th><th>Statut</th><th></th></tr>
 ${derniers.results.map(q => `<tr><td>${esc(q.ref || "#" + q.id)}</td><td>${esc((q.first1 || "") + " " + (q.last1 || ""))}</td><td>${money(q.total)}</td><td>${pill(q.status)}</td><td><a class="btn btn--sm btn--ghost" href="/admin/devis/${q.id}">Ouvrir</a></td></tr>`).join("") || `<tr><td colspan="5" class="mut">Aucun devis — créez le premier.</td></tr>`}
-</table></div>`), { logout: user.first_name || user.email });
+</table></div>`, { logout: user.first_name || user.email }));
         }
 
         /* clients — liste + création */
@@ -270,11 +270,11 @@ ${derniers.results.map(q => `<tr><td>${esc(q.ref || "#" + q.id)}</td><td>${esc((
 ${cls.results.map(c => `<tr><td>${esc(c.first1 || "")} ${esc(c.last1 || "")}</td><td>${esc(c.phone || "")}</td><td>${esc(c.email || "")}</td>
 <td>${c.loyalty_count}/${reglages.fidelite_seuil || 5}${(c.loyalty_count >= (reglages.fidelite_seuil || 5)) ? " 🎁" : ""}</td>
 <td><a class="btn btn--sm btn--ghost" href="/admin/clients/${c.id}">Fiche</a></td></tr>`).join("") || `<tr><td colspan="5" class="mut">Aucun client pour l'instant.</td></tr>`}
-</table></div>`), { logout: user.first_name || user.email });
+</table></div>`, { logout: user.first_name || user.email }));
         }
 
         if (p === "/admin/clients/nouveau" && method === "GET") {
-          return html(layout("Nouveau client", navAdmin("/admin/clients") + ficheClientHTML({})), { logout: user.first_name || user.email });
+          return html(layout("Nouveau client", navAdmin("/admin/clients") + ficheClientHTML({}), { logout: user.first_name || user.email }));
         }
         if (p === "/admin/clients/nouveau" && method === "POST") {
           const f = await req.formData();
@@ -303,7 +303,7 @@ ${compte ? `<p class="mut">Se connecte avec <b>${esc(compte.email)}</b> — <a c
 ${devis.results.map(q => `<tr><td>${esc(q.ref || "#" + q.id)}</td><td>${fdate(q.event_date)}</td><td>${money(q.total)}</td><td>${pill(q.status)}</td><td><a class="btn btn--sm btn--ghost" href="/admin/devis/${q.id}">Ouvrir</a></td></tr>`).join("") || `<tr><td colspan="5" class="mut">Aucun devis.</td></tr>`}
 </table></div>
 <div class="card noimp"><form method="post" action="/admin/clients/${id}/fidelite"><label>Locations comptées (fidélité)</label>
-<div style="display:flex;gap:.6rem"><input name="n" type="number" min="0" max="99" value="${c.loyalty_count}" style="max-width:100px"><button class="btn btn--sm">Corriger</button></div></form></div>`), { logout: user.first_name || user.email });
+<div style="display:flex;gap:.6rem"><input name="n" type="number" min="0" max="99" value="${c.loyalty_count}" style="max-width:100px"><button class="btn btn--sm">Corriger</button></div></form></div>`, { logout: user.first_name || user.email }));
           }
           if (method === "POST") {
             const f = await req.formData();
@@ -344,12 +344,12 @@ ${devis.results.map(q => `<tr><td>${esc(q.ref || "#" + q.id)}</td><td>${fdate(q.
 <div class="card"><table><tr><th>Réf</th><th>Client</th><th>Événement</th><th>Total</th><th>Statut</th><th></th></tr>
 ${qs.results.map(q => `<tr><td>${esc(q.ref || "#" + q.id)}</td><td>${esc((q.first1 || "") + " " + (q.last1 || ""))}</td><td>${fdate(q.event_date)}</td><td>${money(q.total)}</td><td>${pill(q.status)}</td>
 <td><a class="btn btn--sm btn--ghost" href="/admin/devis/${q.id}">Ouvrir</a></td></tr>`).join("") || `<tr><td colspan="6" class="mut">Aucun devis.</td></tr>`}
-</table></div>`), { logout: user.first_name || user.email });
+</table></div>`, { logout: user.first_name || user.email }));
         }
 
         if (p === "/admin/devis/nouveau") {
           const cls = await env.DB.prepare("SELECT id,first1,last1,loyalty_count FROM clients ORDER BY last1").all();
-          if (method === "GET") return html(layout("Nouveau devis", navAdmin("/admin/devis") + devisFormHTML({ clients: cls.results, reglages })), { logout: user.first_name || user.email });
+          if (method === "GET") return html(layout("Nouveau devis", navAdmin("/admin/devis") + devisFormHTML({ clients: cls.results, reglages }), { logout: user.first_name || user.email }));
           const f = await req.formData();
           const q = await enregistrerDevis(env, f, null);
           if (!q.ok) return html(layout("Nouveau devis", navAdmin("/admin/devis") + devisFormHTML({ clients: cls.results, reglages, erreur: q.erreur })), 400);
@@ -385,7 +385,7 @@ ${paiements.results.map(x => `<p>${fdate(x.at)} — ${money(x.amount)} (${esc(x.
 <div style="flex:0 1 150px;align-self:end"><button class="btn btn--sm">Encaisser</button></div></form></div>
 <div class="card"><h2>Contrat</h2>${contrat ? `<p>${contrat.signed_at ? "Signé par <b>" + esc(contrat.signed_name) + "</b> le " + fdate(contrat.signed_at) : "En attente de signature."}</p>
 <a class="btn btn--sm" href="/c/${contrat.token}">Voir le contrat</a> ${contrat.token ? `<a class="btn btn--sm btn--ghost" href="/c/${contrat.token}?pdf=1">Version imprimable</a>` : ""}`
-    : `<p class="mut">Le contrat se crée automatiquement quand le client signe le devis.</p>`}</div>`), { logout: user.first_name || user.email });
+    : `<p class="mut">Le contrat se crée automatiquement quand le client signe le devis.</p>`}</div>`, { logout: user.first_name || user.email }));
           }
           if (method === "POST") {
             const f = await req.formData();
@@ -446,7 +446,7 @@ ${paiements.results.map(x => `<p>${fdate(x.at)} — ${money(x.amount)} (${esc(x.
 <div><label>SIRET</label><input name="siret" value="${esc(reglages.siret || "108 863 135 00019")}"></div></div>
 <div class="row"><div><label>Téléphone</label><input name="tel" value="${esc(reglages.tel || "07 71 10 67 10")}"></div>
 <div><label>E-mail</label><input name="mail" value="${esc(reglages.mail || "aperoloc@gmail.com")}"></div></div>
-<button class="btn btn--or" style="margin-top:1rem">Enregistrer</button></form></div>`), { logout: user.first_name || user.email });
+<button class="btn btn--or" style="margin-top:1rem">Enregistrer</button></form></div>`, { logout: user.first_name || user.email }));
           }
           const f = await req.formData();
           for (const [k, nom] of [["acompte_pct", "acompte_pct"], ["fidelite_seuil", "fidelite_seuil"], ["fidelite_remise", "fidelite_remise"], ["nom", "nom"], ["siret", "siret"], ["tel", "tel"], ["mail", "mail"]]) {
@@ -484,10 +484,11 @@ ${devis.results.map(q => `<tr><td>${esc(q.ref || "#" + q.id)}</td><td>${fdate(q.
           { logout: user.first_name || user.email, home: "/compte", sousTitre: "Espace client" });
       }
 
+      let mm;
       /* lien public du devis + signature */
-      m = p.match(/^\/d\/([a-f0-9]{8,40})$/);
-      if (m) {
-        const q = await env.DB.prepare("SELECT * FROM quotes WHERE token=?").bind(m[1]).first();
+      mm = p.match(/^\/d\/([a-f0-9]{8,40})$/);
+      if (mm) {
+        const q = await env.DB.prepare("SELECT * FROM quotes WHERE token=?").bind(mm[1]).first();
         if (!q) return html("Lien invalide", 404);
         const client = q.client_id ? await env.DB.prepare("SELECT * FROM clients WHERE id=?").bind(q.client_id).first() : null;
         const items = JSON.parse(q.items_json || "[]");
@@ -505,9 +506,9 @@ ${devis.results.map(q => `<tr><td>${esc(q.ref || "#" + q.id)}</td><td>${fdate(q.
       }
 
       /* contrat (signature via token, ou lecture admin) */
-      m = p.match(/^\/c\/([a-f0-9]{8,40})$/);
-      if (m) {
-        const ct = await env.DB.prepare("SELECT * FROM contracts WHERE token=?").bind(m[1]).first();
+      mm = p.match(/^\/c\/([a-f0-9]{8,40})$/);
+      if (mm) {
+        const ct = await env.DB.prepare("SELECT * FROM contracts WHERE token=?").bind(mm[1]).first();
         if (!ct) return html("Lien invalide", 404);
         const q = await env.DB.prepare("SELECT * FROM quotes WHERE id=?").bind(ct.quote_id).first();
         const client = q && q.client_id ? await env.DB.prepare("SELECT * FROM clients WHERE id=?").bind(q.client_id).first() : null;
@@ -515,10 +516,10 @@ ${devis.results.map(q => `<tr><td>${esc(q.ref || "#" + q.id)}</td><td>${fdate(q.
           if (ct.signed_at) return html(layout("Contrat", contratHTML(q, client, reglages) + `<div class="card" style="max-width:720px;margin:0 auto">Déjà signé.</div>`));
           const f = await req.formData();
           const nom = String(f.get("nom") || "").trim();
-          if (!nom || !f.get("accord")) return redir(`/c/${m[1]}?err=1`);
+          if (!nom || !f.get("accord")) return redir(`/c/${mm[1]}?err=1`);
           await env.DB.prepare("UPDATE contracts SET signed_name=?, signed_at=datetime('now') WHERE id=?").bind(nom, ct.id).run();
           if (q && !q.signed_name) await env.DB.prepare("UPDATE quotes SET signed_name=?, signed_at=datetime('now') WHERE id=?").bind(nom, q.id).run();
-          return redir(`/c/${m[1]}?done=1`);
+          return redir(`/c/${mm[1]}?done=1`);
         }
         const msg = url.searchParams.get("sign") ? `<div class="alert alert--ok" style="max-width:720px;margin:1rem auto">Devis signé ✅ — vérifiez le contrat puis signez-le à votre tour.</div>`
           : url.searchParams.get("done") ? `<div class="alert alert--ok" style="max-width:720px;margin:1rem auto">Merci ! Votre contrat est signé. L'acompte de ${money(q ? acompteDe(q, reglages) : 0)} est attendu à la remise du matériel.</div>`
@@ -568,7 +569,8 @@ ${devis.results.map(q => `<tr><td>${esc(q.ref || "#" + q.id)}</td><td>${fdate(q.
         try {
           if (env.EMAIL) await env.EMAIL.send({
             to: reglages.mail,
-            from: `${reglages.nom} <${reglages.mail}>`,
+            from: `${reglages.nom} <noreply@aperoloc.fr>`,
+            replyTo: reglages.mail,
             replyTo: em || reglages.mail,
             subject: `Nouvelle demande de devis ${ref} — ${d.first1} ${d.last1}`,
             text: `Nouvelle demande reçue sur aperoloc.fr :\n\n` +
@@ -618,7 +620,7 @@ function ficheClientHTML(c) {
 }
 
 function devisFormHTML({ clients, reglages, q = null, client = null, erreur }) {
-  const items = q ? JSON.parse(q.items_json || "[]") : [{ label: "Mange-debout (avec nappe)", qty: 4, prix: 6 }];
+  const items = q ? JSON.parse(q.items_json || "[]") : [{ label: "Mange-debout (avec housse stretch)", qty: 4, prix: 6 }];
   const seuil = Number(reglages.fidelite_seuil || 5), remiseDef = Number(reglages.fidelite_remise || 10);
   const lignesHTML = arr => arr.map(it => `<div class="row ligne" style="margin:.3rem 0">
 <div style="flex:3"><input name="label[]" value="${esc(it.label)}" placeholder="Désignation" required></div>
@@ -640,10 +642,10 @@ ${clients.map(c => `<option value="${c.id}" ${q && q.client_id === c.id ? "selec
 <h2>Lignes du devis</h2>
 <div id="lignes">${lignesHTML(items)}</div>
 <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0">
-<button type="button" class="btn btn--sm btn--ghost ajout" data-l="Mange-debout (avec nappe)" data-q="4" data-p="6">+ Mange-debout 6 €</button>
+<button type="button" class="btn btn--sm btn--ghost ajout" data-l="Mange-debout (avec housse stretch)" data-q="4" data-p="6">+ Mange-debout 6 €</button>
 <button type="button" class="btn btn--sm btn--ghost ajout" data-l="Fontaine à punch" data-q="1" data-p="60">+ Fontaine 60 €</button>
-<button type="button" class="btn btn--sm btn--ghost ajout" data-l="Formule complète (fontaine + 4 mange-debout)" data-q="1" data-p="70">+ Formule 70 €</button>
-<button type="button" class="btn btn--sm btn--ghost ajout" data-l="Formule complète 2 (offerte &lt; 50 km)" data-q="1" data-p="200">+ Formule 200 €</button>
+<button type="button" class="btn btn--sm btn--ghost ajout" data-l="Formule Fontaine (fontaine + 4 mange-debout)" data-q="1" data-p="70">+ Formule 70 €</button>
+<button type="button" class="btn btn--sm btn--ghost ajout" data-l="Formule Réception (offerte &lt; 50 km)" data-q="1" data-p="200">+ Formule 200 €</button>
 <button type="button" class="btn btn--sm btn--ghost ajout" data-l="Livraison (0,50 €/km aller-retour)" data-q="0" data-p="0.5">+ Livraison km</button>
 <button type="button" class="btn btn--sm btn--ghost" id="ajoutligne">+ Ligne libre</button></div>
 <div class="row" style="margin-top:.9rem"><div><label>Remise (%)</label><input name="remise_pct" id="remise" type="number" min="0" max="100" step="0.5" value="${remiseV}"></div>

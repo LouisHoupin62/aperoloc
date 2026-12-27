@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "aperoloc-db"
-database_id = "1324cd97-3cf1-4560-9348-116888489da0"
+database_id = "e0dc12f2-4aeb-445c-84ec-12720caf39ff"
 
 [[routes]]
 pattern = "gerer.aperoloc.fr"
@@ -14,7 +14,6 @@ zone_name = "aperoloc.fr"
 
 [[send_email]]
 name = "EMAIL"
-from = "aperoloc.fr"
 
 # Secrets (à poser via wrangler secret put) :
 #   SESSION_SECRET        = aléatoire 32 octets hex
