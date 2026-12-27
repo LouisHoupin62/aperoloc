@@ -543,7 +543,11 @@ ${devis.results.map(q => `<tr><td>${esc(q.ref || "#" + q.id)}</td><td>${fdate(q.
         if (method === "GET") {
           return html(pageDemandeDevis(reglages));
         }
-        const f = await req.formData();
+        let f;
+        if ((req.headers.get("content-type") || "").includes("application/x-www-form-urlencoded")) {
+          const up = new URLSearchParams(await req.text()); /* formData() décode l'urlencoded en latin-1 : accents cassés */
+          f = { get: k => up.get(k) };
+        } else { f = await req.formData(); }
         if (String(f.get("v") || "") !== "2" || String(f.get("site") || "") !== "") return html(pageDemandeDevis(reglages, "Formulaire incomplet, merci de réessayer."), 400);
         const d = {
           first1: String(f.get("first1") || "").trim(), last1: String(f.get("last1") || "").trim(),
