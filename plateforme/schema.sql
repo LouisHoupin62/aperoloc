@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS quotes (
   signed_name TEXT, signed_at TEXT,
   paid_amount REAL DEFAULT 0, paid_at TEXT,
   event_date TEXT, event_address TEXT,
+  loyalty_credited INTEGER DEFAULT 0,       -- fidélité déjà créditée sur ce devis
   notes TEXT,
   created_at TEXT DEFAULT (datetime('now'))
 );

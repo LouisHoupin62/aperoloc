@@ -1,0 +1,21 @@
+name = "aperoloc-app"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aperoloc-db"
+database_id = "REMPLACE_APRES_CREATION"
+
+[[routes]]
+pattern = "gerer.aperoloc.fr"
+custom_domain = true
+
+send_email = [
+  { name = "EMAIL", from = "aperoloc.fr" }
+]
+
+# Secrets (à poser via wrangler secret put) :
+#   SESSION_SECRET        = aléatoire 32 octets hex
+#   ADMIN_INIT_PASSWORD   = mot de passe admin initial (puis le changer en base)
+#   ADMIN_EMAIL           = aperoloc@gmail.com
