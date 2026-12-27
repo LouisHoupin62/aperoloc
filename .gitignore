@@ -10,3 +10,8 @@ plateforme/tail*.log
 plateforme/dev.log
 plateforme/cookies.txt
 plateforme/login*.log
+
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
