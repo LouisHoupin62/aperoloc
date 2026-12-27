@@ -53,7 +53,7 @@
       <a href="#prestations">Prestations</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#avis">Avis</a>
-      <a href="#fidelite">Fidélité</a>
+      <a href="fidelite.html">Fidélité</a>
       <a href="#contact">Contact</a>
       <a class="lang-switch" href="en/index.html" title="Version française / English version">EN</a>
     </nav>
@@ -70,65 +70,118 @@
       <a class="btn btn--navy" href="#tarifs">Découvrir nos formules</a>
     </div>
     <div class="hero__art" aria-hidden="true">
-      <svg viewBox="0 0 640 460" role="img" aria-label="Ambiance de réception : table habillée et fontaine à punch sous des guirlandes">
+      <svg viewBox="0 0 640 460" role="img" aria-label="Ambiance de fête : table habillée d'une housse noire et fontaine à punch sous guirlandes colorées">
         <defs>
-          <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#16203a"/><stop offset="1" stop-color="#1e2a44"/>
+          <linearGradient id="ciel2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a2142"/><stop offset=".65" stop-color="#2c2750"/><stop offset="1" stop-color="#4a2f55"/>
           </linearGradient>
-          <linearGradient id="punch" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#f0662f"/>
-          </linearGradient>
-          <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="sol2" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#f7ecd9"/><stop offset="1" stop-color="#ecdcc0"/>
           </linearGradient>
+          <linearGradient id="housse2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3a3d46"/><stop offset=".35" stop-color="#23252b"/>
+            <stop offset=".7" stop-color="#1a1c21"/><stop offset="1" stop-color="#101216"/>
+          </linearGradient>
+          <radialGradient id="plateau2" cx=".4" cy=".4" r=".9"><stop offset="0" stop-color="#2e313a"/><stop offset="1" stop-color="#101216"/></radialGradient>
+          <linearGradient id="fut2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#efe7d7"/><stop offset=".28" stop-color="#fdfaf3"/>
+            <stop offset=".72" stop-color="#f1e9d9"/><stop offset="1" stop-color="#d9cdb8"/>
+          </linearGradient>
+          <linearGradient id="bois2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#d9b078"/><stop offset=".5" stop-color="#c89a5e"/><stop offset="1" stop-color="#a97e46"/>
+          </linearGradient>
+          <radialGradient id="metal2" cx=".45" cy=".35" r="1">
+            <stop offset="0" stop-color="#e8ebee"/><stop offset=".6" stop-color="#b9bfc6"/><stop offset="1" stop-color="#8d949c"/>
+          </radialGradient>
+          <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffb347" stop-opacity=".38"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+          </radialGradient>
         </defs>
-        <rect width="640" height="460" rx="24" fill="url(#ciel)"/>
-        <rect y="330" width="640" height="130" rx="24" fill="url(#sol)"/>
-        <!-- guirlandes -->
-        <path d="M-10 40 Q 160 110 320 50 T 650 60" fill="none" stroke="#3a4a6e" stroke-width="3"/>
-        <g fill="#ffd98a">
-          <circle cx="60" cy="70" r="6"/><circle cx="150" cy="92" r="6"/><circle cx="250" cy="72" r="6"/>
-          <circle cx="350" cy="52" r="6"/><circle cx="460" cy="52" r="6"/><circle cx="560" cy="62" r="6"/>
+        <rect width="640" height="460" rx="24" fill="url(#ciel2)"/>
+        <g fill="#fff" opacity=".7">
+          <circle cx="40" cy="34" r="1.6"/><circle cx="120" cy="22" r="1.2"/><circle cx="300" cy="18" r="1.4"/>
+          <circle cx="470" cy="26" r="1.2"/><circle cx="600" cy="40" r="1.6"/><circle cx="545" cy="20" r="1"/>
         </g>
-        <g fill="#fff3d6" opacity=".28">
-          <circle cx="60" cy="70" r="14"/><circle cx="150" cy="92" r="14"/><circle cx="250" cy="72" r="14"/>
-          <circle cx="350" cy="52" r="14"/><circle cx="460" cy="52" r="14"/><circle cx="560" cy="62" r="14"/>
-        </g>
-        <!-- table mange-debout housse stretch -->
-        <ellipse cx="215" cy="300" rx="80" ry="16" fill="#14161a"/>
-        <path d="M135 302 Q 215 318 295 302 C 280 338 264 348 266 378 C 269 408 280 430 284 448 Q 215 462 146 448 C 150 430 161 408 164 378 C 166 348 150 338 135 302 Z" fill="#23252b"/>
-        <path d="M164 378 C 162 406 151 428 148 446 L 161 447 C 163 428 173 406 175 378 Z" fill="#2c2f37" opacity=".8"/>
-        <path d="M276 436 q 12 5 10 13 l -14 -5 Z" fill="#1a1c21"/>
-        <!-- bougies + bouquet -->
-        <rect x="196" y="286" width="9" height="34" rx="4" fill="#fdf6e3"/>
-        <ellipse cx="200.5" cy="282" rx="4" ry="7" fill="#ffd98a"/>
-        <rect x="214" y="278" width="9" height="42" rx="4" fill="#fdf6e3"/>
-        <ellipse cx="218.5" cy="274" rx="4" ry="7" fill="#ffd98a"/>
-        <path d="M236 320 q -6 -26 8 -36 m -2 38 q 10 -22 2 -40" stroke="#7ba96b" stroke-width="3" fill="none"/>
-        <circle cx="240" cy="282" r="6" fill="#e2537e"/><circle cx="250" cy="276" r="5" fill="#f0b437"/><circle cx="247" cy="288" r="4" fill="#e2537e"/>
-        <!-- fontaine à punch tonneau -->
+        <!-- guirlandes multicolores -->
+        <path d="M-10 44 Q 160 116 320 54 T 650 64" fill="none" stroke="#4a4570" stroke-width="3"/>
+        <path d="M-10 96 Q 210 168 430 104 T 650 118" fill="none" stroke="#4a4570" stroke-width="2.4" opacity=".8"/>
         <g>
-          <path d="M419 210 Q 412 288 419 360 Q 475 375 531 360 Q 538 288 531 210 Z" fill="#f4efe4"/>
-          <path d="M416 262 Q 475 274 534 262" stroke="#ddd3c0" stroke-width="8" fill="none"/>
-          <path d="M416 336 Q 475 348 534 336" stroke="#ddd3c0" stroke-width="8" fill="none"/>
-          <ellipse cx="475" cy="208" rx="58" ry="15" fill="#caa06a"/>
-          <ellipse cx="475" cy="208" rx="34" ry="9" fill="#cfd3d8" stroke="#9aa0a6" stroke-width="2"/>
-          <circle cx="462" cy="206" r="6" fill="#ffd07a"/><circle cx="486" cy="210" r="5" fill="#ffe3ad"/>
+          <circle cx="60" cy="74" r="6" fill="#ffd98a"/><circle cx="150" cy="96" r="6" fill="#ff8a5c"/><circle cx="250" cy="76" r="6" fill="#f76e6e"/>
+          <circle cx="350" cy="56" r="6" fill="#7cc0d0"/><circle cx="460" cy="56" r="6" fill="#b58cf0"/><circle cx="560" cy="66" r="6" fill="#ffd98a"/>
+          <circle cx="120" cy="132" r="5" fill="#b58cf0"/><circle cx="260" cy="150" r="5" fill="#ffd98a"/><circle cx="400" cy="122" r="5" fill="#ff8a5c"/><circle cx="540" cy="122" r="5" fill="#f76e6e"/>
+        </g>
+        <g opacity=".3">
+          <circle cx="60" cy="74" r="15"/><circle cx="150" cy="96" r="15"/><circle cx="250" cy="76" r="15"/><circle cx="350" cy="56" r="15"/><circle cx="460" cy="56" r="15"/><circle cx="560" cy="66" r="15"/>
+          <animate attributeName="opacity" values=".3;.5;.3" dur="4s" repeatCount="indefinite"/>
+        </g>
+        <!-- fanions -->
+        <g>
+          <path d="M188 118 l26 4 -13 22 Z" fill="#f7941d"/><path d="M226 128 l26 3 -13 22 Z" fill="#e23b2e"/>
+          <path d="M300 144 l26 2 -13 22 Z" fill="#7cc0d0"/><path d="M340 146 l26 1 -13 22 Z" fill="#b58cf0"/>
+          <path d="M440 128 l26 1 -13 22 Z" fill="#ffd98a"/><path d="M478 128 l26 1 -13 22 Z" fill="#ff8a5c"/>
+        </g>
+        <!-- confettis -->
+        <g>
+          <circle cx="90" cy="200" r="3.4" fill="#ffd98a"/><circle cx="580" cy="180" r="3.4" fill="#f76e6e"/>
+          <rect x="500" y="210" width="7" height="3.6" rx="1.8" fill="#7cc0d0" transform="rotate(-24 503 211)"/>
+          <rect x="140" y="240" width="7" height="3.6" rx="1.8" fill="#b58cf0" transform="rotate(18 143 241)"/>
+          <circle cx="330" cy="216" r="2.8" fill="#ff8a5c"/><circle cx="255" cy="196" r="2.4" fill="#7cc0d0"/>
+        </g>
+        <rect y="330" width="640" height="130" rx="24" fill="url(#sol2)"/>
+        <ellipse cx="215" cy="342" rx="120" ry="14" fill="#000" opacity=".07"/>
+        <!-- table housse noire -->
+        <path d="M135 302 Q 215 318 295 302 C 280 338 264 348 266 378 C 269 408 280 430 284 448 Q 215 462 146 448 C 150 430 161 408 164 378 C 166 348 150 338 135 302 Z" fill="url(#housse2)"/>
+        <path d="M164 378 C 162 406 151 428 148 446 L 161 447 C 163 428 173 406 175 378 Z" fill="#3a3d46" opacity=".35"/>
+        <path d="M276 436 q 12 5 10 13 l -14 -5 q 4 -4 4 -8" fill="#0b0c0f"/>
+        <ellipse cx="215" cy="301" rx="80" ry="16" fill="url(#plateau2)"/>
+        <ellipse cx="215" cy="299.5" rx="80" ry="16" fill="none" stroke="#3a3d46" stroke-width="1.6" opacity=".7"/>
+        <!-- bougies + bouquet + verres du logo sur la table -->
+        <rect x="176" y="256" width="9" height="36" rx="4" fill="#fdf6e3"/>
+        <ellipse cx="180.5" cy="252" rx="4" ry="7" fill="#ffd98a"/>
+        <rect x="194" y="248" width="9" height="44" rx="4" fill="#fdf6e3"/>
+        <ellipse cx="198.5" cy="244" rx="4" ry="7" fill="#ffd98a"/>
+        <path d="M216 292 q -6 -26 8 -36 m -2 38 q 10 -22 2 -40" stroke="#7ba96b" stroke-width="3" fill="none"/>
+        <circle cx="220" cy="254" r="6" fill="#e2537e"/><circle cx="230" cy="248" r="5" fill="#f0b437"/><circle cx="227" cy="260" r="4" fill="#e2537e"/>
+        <g transform="translate(236,258) scale(1.15)">
+          <path d="M0 8 a7 6 0 0 0 14 0 Z" fill="#c8322a"/><path d="M7 14 v6 M3 20 h8" stroke="#171717" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M16 2 q4 7 8 0 l-2.4 6 v4 h-3.2 v-4 Z" fill="#ffd479"/><path d="M20 12 v4 M16 16 h8" stroke="#171717" stroke-width="1.4" stroke-linecap="round"/>
+        </g>
+        <!-- halo de fête derrière le tonneau -->
+        <circle cx="475" cy="290" r="150" fill="url(#halo)"/>
+        <!-- tonneau fontaine à punch -->
+        <g>
+          <ellipse cx="475" cy="376" rx="86" ry="11" fill="#000" opacity=".08"/>
+          <path d="M419 210 Q 412 288 419 360 Q 475 375 531 360 Q 538 288 531 210 Z" fill="url(#fut2)"/>
+          <path d="M416 262 Q 475 274 534 262" stroke="#cbbfa6" stroke-width="8" fill="none"/>
+          <path d="M416 266 Q 475 278 534 266" stroke="#fff" stroke-width="2.4" opacity=".6" fill="none"/>
+          <path d="M420 342 Q 475 354 530 342" stroke="#cbbfa6" stroke-width="8" fill="none"/>
+          <path d="M420 346 Q 475 358 530 346" stroke="#fff" stroke-width="2.4" opacity=".6" fill="none"/>
+          <ellipse cx="475" cy="208" rx="58" ry="15" fill="url(#bois2)"/>
+          <path d="M424 202 q 51 -12 102 0 M428 216 q 47 12 94 0" stroke="#9c7440" stroke-width="1.6" fill="none" opacity=".55"/>
+          <ellipse cx="475" cy="208" rx="34" ry="9" fill="url(#metal2)" stroke="#7e858d" stroke-width="1.6"/>
+          <ellipse cx="475" cy="209" rx="26" ry="6.4" fill="#f0a23c"/>
+          <circle cx="462" cy="207" r="5" fill="#ffd07a"/><circle cx="486" cy="210" r="4" fill="#ffe3ad"/>
           <path d="M482 202 C 486 172 466 162 448 172 L 444 186" fill="none" stroke="#b87333" stroke-width="7" stroke-linecap="round"/>
-          <text x="475" y="242" text-anchor="middle" font-family="Pacifico,cursive" font-size="19" fill="#171717">Fontaine à punch</text>
-          <g transform="translate(475,301) scale(2.35) translate(-60,-96)">
-<path d="M42 91 a7.5 6 0 0 0 15 0 Z" fill="#c8322a"/>
-          <path d="M49.5 97 l0 6 M45.5 103 l8 0" stroke="#171717" stroke-width="1.7" stroke-linecap="round"/>
-          <path d="M56 89 l13 0 -2 13 -9 0 Z" fill="#ef8a2c"/>
-          <path d="M67 86 l-4 6" stroke="#171717" stroke-width="1.7" stroke-linecap="round"/>
-          <circle cx="68.5" cy="89" r="3.2" fill="#ffd07a" stroke="#e8912a" stroke-width="1"/>
-          <path d="M75 89 q4 6 8 0 l-2.6 6.5 0 3.5 -2.8 0 0 -3.5 Z" fill="#ffd07a"/>
+          <path d="M482 202 C 486 172 466 162 448 172 L 444 186" fill="none" stroke="#d99a5b" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="443.6" cy="188.5" r="2.6" fill="#f0a23c"/>
+          <text x="475" y="240" text-anchor="middle" font-family="Pacifico,cursive" font-size="19" fill="#171717">Fontaine à punch</text>
+          <g transform="translate(452,262) scale(1.6)">
+            <path d="M0 10 a7 6 0 0 0 14 0 Z" fill="#c8322a"/><path d="M7 16 v5 M3 21 h8" stroke="#171717" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M16 8 l12 0 -2 11 -8 0 Z" fill="#ef8a2c"/><path d="M25.5 5 l-3.5 5.5" stroke="#171717" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="27" cy="7.5" r="3" fill="#ffd07a" stroke="#e8912a" stroke-width="1"/>
+            <path d="M33 8 q3.6 5.6 7.2 0 l-2.3 6 v3 h-2.6 v-3 Z" fill="#ffd479"/>
+          </g>
+          <circle cx="424" cy="222" r="5" fill="#f7f1e4"/><circle cx="418" cy="236" r="4" fill="#f7f1e4"/><circle cx="416" cy="250" r="3.4" fill="#efe6d4"/>
+          <ellipse cx="432" cy="232" rx="7" ry="3.6" fill="#7fa88a" transform="rotate(-24 432 232)"/>
+          <ellipse cx="423" cy="246" rx="6" ry="3.2" fill="#8bb396" transform="rotate(-40 423 246)"/>
         </g>
-        </g>
-        <!-- gobelets -->
-        <path d="M580 372 l 30 0 l -5 40 l -20 0 Z" fill="#ffffff" opacity=".9"/>
-        <path d="M542 382 l 26 0 l -4 30 l -18 0 Z" fill="#ffffff" opacity=".75"/>
+        <!-- gobelets + cotillons au sol -->
+        <path d="M580 372 l 30 0 l -5 40 l -20 0 Z" fill="#ffffff" opacity=".92"/>
+        <path d="M542 382 l 26 0 l -4 30 l -18 0 Z" fill="#ffe3ad" opacity=".95"/>
         <ellipse cx="595" cy="372" rx="15" ry="4" fill="#f0e6d2"/>
+        <circle cx="360" cy="420" r="4" fill="#f7941d"/><circle cx="388" cy="432" r="3" fill="#7cc0d0"/>
+        <rect x="330" y="430" width="9" height="4" rx="2" fill="#e23b2e" transform="rotate(-14 334 432)"/>
+        <rect x="612" y="426" width="9" height="4" rx="2" fill="#b58cf0" transform="rotate(12 616 428)"/>
       </svg>
     </div>
   </div>
@@ -361,7 +414,7 @@
         <span class="fide-case"></span><span class="fide-case fide-case--star">10%</span>
       </div>
       <p class="fide-texte">Toutes vos locations sont comptées&nbsp;: <strong>dès la 5ᵉ location</strong>, profitez de <strong>10&nbsp;% de remise</strong> sur votre devis. Votre carte fidélité vous suit directement dans le wallet de votre téléphone — plus besoin de compter, on le fait pour vous.</p>
-      <a class="btn btn--grad" href="#contact">Réserver ma prochaine date</a>
+      <a class="btn btn--grad" href="fidelite.html">Voir le programme fidélité</a>
     </div>
   </div>
 </section>

@@ -231,6 +231,13 @@ export default {
         const cookie = `apa_sess=${await makeSession(u.id, env.SESSION_SECRET)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`;
         return redir(u.role === "admin" ? "/admin" : "/compte", cookie);
       }
+      if (p === "/testmail") {
+        if (!user || user.role !== "admin") return html("Réservé", 403);
+        try {
+          await env.EMAIL.send({ to: "aperoloc@gmail.com", from: "Apéro'Loc <noreply@aperoloc.fr>", subject: "Test SMTP Apéro'Loc", text: "Test d'envoi." });
+          return html("Envoi OK — vérifie ta boîte (et les spam).");
+        } catch (e) { return html("ERREUR ENVOI : " + esc(String(e && e.message || e)), 500); }
+      }
       if (p === "/") return redir(user ? (user.role === "admin" ? "/admin" : "/compte") : "/login");
 
       /* ================= ADMIN ================= */
@@ -559,23 +566,36 @@ ${devis.results.map(q => `<tr><td>${esc(q.ref || "#" + q.id)}</td><td>${fdate(q.
           await env.DB.prepare("UPDATE clients SET notes=COALESCE(notes,'')||? WHERE id=?")
             .bind(" | Nouvelle demande le " + today(), client.id).run();
         }
-        const items = [{ label: "Devis à établir suite à la demande en ligne", qty: 1, prix: 0 }];
+        const formule = String(f.get("formule") || "").toLowerCase();
+        const nbmd = Math.max(0, Math.min(300, Number(f.get("nb_md")) || 0));
+        const nbfont = Math.max(0, Math.min(30, Number(f.get("nb_font")) || 0));
+        const housse = String(f.get("housse") || "") === "oui";
+        let items = [], choix = "";
+        if (formule === "essentielle") { items = [{ label: "Formule L'Essentielle (fontaine + 4 mange-debout)", qty: 1, prix: 70 }]; choix = "L'Essentielle (70 €)"; }
+        else if (formule === "inoubliable") { items = [{ label: "Formule L'Inoubliable — livraison offerte ≤ 50 km", qty: 1, prix: 200 }]; choix = "L'Inoubliable (200 €)"; }
+        else if (formule === "alacarte") {
+          if (nbmd) { items.push({ label: housse ? "Mange-debout avec housse stretch" : "Mange-debout (sans housse)", qty: nbmd, prix: housse ? 6 : 5 }); }
+          if (nbfont) { items.push({ label: "Fontaine à punch", qty: nbfont, prix: 60 }); }
+          choix = "À la carte : " + [nbmd ? nbmd + " mange-debout" + (housse ? " (housses stretch incluses)" : " sans housse") : "", nbfont ? nbfont + " fontaine(s)" : ""].filter(Boolean).join(" + ") || "À la carte (détail à préciser)";
+        }
+        if (!items.length) items = [{ label: "Devis à établir suite à la demande en ligne", qty: 1, prix: 0 }];
+        const totalDemande = items.reduce((t, it) => t + it.qty * it.prix, 0);
         const n = await env.DB.prepare("SELECT COUNT(*)+1 x FROM quotes").first();
         const ref = `DEV-${new Date().getFullYear()}-${String(n.x).padStart(3, "0")}`;
         const qr = await env.DB.prepare("INSERT INTO quotes (ref,client_id,items_json,total,remise_pct,event_date,event_address,notes) VALUES (?,?,?,?,0,?,?,?)")
-          .bind(ref, client ? client.id : null, JSON.stringify(items), 0, d.date || null, d.lieu || null,
-            `Demande du site : ${d.convives ? d.convives + " convives. " : ""}${d.message}`).run();
+          .bind(ref, client ? client.id : null, JSON.stringify(items), totalDemande, d.date || null, d.lieu || null,
+            `Demande du site — ${choix || "formule non précisée"}. ${d.convives ? d.convives + " convives. " : ""}${d.message}`).run();
         /* notification e-mail à Louis */
         try {
           if (env.EMAIL) await env.EMAIL.send({
             to: reglages.mail,
             from: `${reglages.nom} <noreply@aperoloc.fr>`,
-            replyTo: reglages.mail,
             replyTo: em || reglages.mail,
             subject: `Nouvelle demande de devis ${ref} — ${d.first1} ${d.last1}`,
             text: `Nouvelle demande reçue sur aperoloc.fr :\n\n` +
               `Nom : ${d.first1} ${d.last1}\nTéléphone : ${d.phone || "—"}\nE-mail : ${d.email || "—"}\n` +
-              `Date événement : ${d.date || "—"}\nLieu : ${d.lieu || "—"}\nConvives : ${d.convives || "—"}\n\nMessage :\n${d.message || "—"}\n\n` +
+              `Date événement : ${d.date || "—"}\nLieu : ${d.lieu || "—"}\nConvives : ${d.convives || "—"}\n` +
+              `Choix : ${choix || "non précisé"}\nTotal estimé : ${totalDemande.toFixed(2).replace(".", ",")} € TTC\n\nMessage :\n${d.message || "—"}\n\n` +
               `Devis ${ref} créé en brouillon : https://gerer.aperoloc.fr/admin/devis/${qr.meta.last_row_id}`,
           });
         } catch (e) { /* l'e-mail ne doit jamais casser la demande */ }
@@ -713,6 +733,18 @@ function pageDemandeDevis(reglages, erreur) {
 <div class="hero-simple"><div class="wrap"><a class="brand" href="https://www.aperoloc.fr/" style="color:#fff"><i style="color:#f7941d;font-style:normal">Apéro'</i>Loc</a>
 <h1 style="font-size:1.2rem;margin-top:.3rem">Demande de devis gratuit</h1></div></div>
 <div class="form-site"><form method="post" class="card">
+<style>.opt{display:flex;gap:.6rem;align-items:center;border:1.5px solid #d9cfba;border-radius:10px;padding:.65rem .85rem;margin:.45rem 0;cursor:pointer;font-weight:700}
+.opt:has(input:checked){border-color:#f7941d;box-shadow:0 0 0 3px rgba(247,148,29,.15)}
+.opt small{display:block;font-weight:400;color:#667085}</style>
+<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:.3rem">Votre formule</legend>
+<label class="opt"><input type="radio" name="formule" value="alacarte" onchange="document.getElementById('bloc-unite').style.display=''"> À la carte <small>mange-debout, fontaine… vous composez</small></label>
+<label class="opt"><input type="radio" name="formule" value="essentielle" onchange="document.getElementById('bloc-unite').style.display='none'"> L'Essentielle — 70 € <small>fontaine à punch + 4 mange-debout</small></label>
+<label class="opt"><input type="radio" name="formule" value="inoubliable" onchange="document.getElementById('bloc-unite').style.display='none'"> L'Inoubliable — 200 € <small>la grosse prestation · livraison offerte ≤ 50 km</small></label>
+<div id="bloc-unite" style="display:none;border:1.5px dashed #d9cfba;border-radius:10px;padding:.3rem .9rem .8rem;margin-top:.4rem">
+<div class="row"><div><label>Nombre de mange-debout</label><input name="nb_md" type="number" min="0" value="0"></div>
+<div><label>Fontaine(s) à punch</label><input name="nb_font" type="number" min="0" value="0"></div></div>
+<label style="display:flex;gap:.5rem;align-items:start;font-weight:400;margin-top:.5rem"><input type="checkbox" name="housse" value="oui" checked style="width:auto;margin-top:.25rem"> Housses stretch noires (+1 € par table)</label>
+</div></fieldset>
 ${erreur ? `<div class="alert alert--err">${esc(erreur)}</div>` : ""}
 <p class="mut">Tous nos prix sont TTC, devis gratuit et sans engagement — réponse en général sous 24&nbsp;h.</p>
 <div class="row"><div><label>Prénom *</label><input name="first1" required></div>

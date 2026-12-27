@@ -50,6 +50,11 @@
   var form = document.getElementById("devisform");
   if (form && !form.dataset.go) {
     form.dataset.go = "1";
+    var unite = document.getElementById("bloc-unite");
+    if (unite) form.addEventListener("change", function () {
+      var r = form.querySelector("input[name=formule]:checked");
+      if (r) unite.style.display = r.value === "alacarte" ? "" : "none";
+    });
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var d = {};
@@ -73,7 +78,7 @@
       };
       var mailtoFallback = function () {
         var sujet = form.dataset.lang === "en" ? "Quote request" : "Demande de devis Apéro'Loc";
-        var corps = Object.keys(d).filter(function (k) { return ["first1", "last1", "phone", "email", "date", "lieu", "convives", "message"].indexOf(k) >= 0; })
+        var corps = Object.keys(d).filter(function (k) { return ["first1", "last1", "phone", "email", "date", "lieu", "convives", "message", "formule", "nb_md", "nb_font", "housse"].indexOf(k) >= 0; })
           .map(function (k) { return k + " : " + d[k]; }).join("\n");
         window.location.href = "mailto:aperoloc@gmail.com?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(corps);
         ok();
