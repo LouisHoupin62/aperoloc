@@ -644,8 +644,8 @@ ${clients.map(c => `<option value="${c.id}" ${q && q.client_id === c.id ? "selec
 <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0">
 <button type="button" class="btn btn--sm btn--ghost ajout" data-l="Mange-debout (avec housse stretch)" data-q="4" data-p="6">+ Mange-debout 6 €</button>
 <button type="button" class="btn btn--sm btn--ghost ajout" data-l="Fontaine à punch" data-q="1" data-p="60">+ Fontaine 60 €</button>
-<button type="button" class="btn btn--sm btn--ghost ajout" data-l="Formule Fontaine (fontaine + 4 mange-debout)" data-q="1" data-p="70">+ Formule 70 €</button>
-<button type="button" class="btn btn--sm btn--ghost ajout" data-l="Formule Réception (offerte &lt; 50 km)" data-q="1" data-p="200">+ Formule 200 €</button>
+<button type="button" class="btn btn--sm btn--ghost ajout" data-l="L'Essentielle (fontaine + 4 mange-debout)" data-q="1" data-p="70">+ Formule 70 €</button>
+<button type="button" class="btn btn--sm btn--ghost ajout" data-l="L'Inoubliable (livraison offerte &lt; 50 km)" data-q="1" data-p="200">+ Formule 200 €</button>
 <button type="button" class="btn btn--sm btn--ghost ajout" data-l="Livraison (0,50 €/km aller-retour)" data-q="0" data-p="0.5">+ Livraison km</button>
 <button type="button" class="btn btn--sm btn--ghost" id="ajoutligne">+ Ligne libre</button></div>
 <div class="row" style="margin-top:.9rem"><div><label>Remise (%)</label><input name="remise_pct" id="remise" type="number" min="0" max="100" step="0.5" value="${remiseV}"></div>
