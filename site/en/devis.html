@@ -73,17 +73,21 @@
 <label class="opt"><input type="radio" name="formule" value="inoubliable"> L'Inoubliable — 200 € <small>the full setup · free delivery ≤ 50 km</small></label>
 <div id="bloc-unite" style="display:none;border:1.5px dashed #d9cfba;border-radius:10px;padding:.5rem .9rem .9rem;margin-top:.4rem">
 <label class="check"><input type="checkbox" name="want_md" value="oui" onchange="document.getElementById('q-md').style.display=this.checked?'':'none'"> <b>Cocktail tables?</b>&nbsp;<small style="font-weight:400;color:var(--muted)">€5 each — €6 with cover</small></label>
-<div id="q-md" style="display:none;margin:.2rem 0 .4rem 1.6rem">
+<div id="q-md" style="display:none;margin:.2rem 0 .5rem 1.6rem">
   <div class="row">
-    <div><label for="nb_md">How many?</label><input id="nb_md" name="nb_md" type="number" min="1" value="4"></div>
-    <div><label>&nbsp;</label><label style="display:flex;gap:.5rem;align-items:center;font-weight:400;padding-top:.7rem"><input type="checkbox" name="housse" value="oui" checked style="width:auto"> Black stretch covers (+€1/table)</label></div>
+    <div><label for="nb_md">How many?</label><input id="nb_md" name="nb_md" type="number" min="1" max="10" value="4"></div>
+    <div><label>Stretch cover colour?</label>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;padding:.35rem 0">
+        <label style="font-weight:400;display:flex;gap:.4rem;align-items:center"><input type="radio" name="housse" value="noire" checked style="width:auto"> Black</label>
+        <label style="font-weight:400;display:flex;gap:.4rem;align-items:center"><input type="radio" name="housse" value="blanche" style="width:auto"> White</label>
+        <label style="font-weight:400;display:flex;gap:.4rem;align-items:center"><input type="radio" name="housse" value="non" style="width:auto"> No cover</label>
+      </div>
+    </div>
   </div>
 </div>
-<label class="check"><input type="checkbox" name="want_font" value="oui" onchange="document.getElementById('q-font').style.display=this.checked?'':'none'"> <b>A punch dispenser?</b>&nbsp;<small style="font-weight:400;color:var(--muted)">€60 — filled or empty</small></label>
-<div id="q-font" style="display:none;margin:.2rem 0 .4rem 1.6rem"><div><label for="nb_font">How many?</label><input id="nb_font" name="nb_font" type="number" min="1" value="1" style="max-width:120px"></div></div>
-<label class="check"><input type="checkbox" name="want_punch" value="oui"> <b>Punch or takeaway drinks?</b>&nbsp;<small style="font-weight:400;color:var(--muted)">quote-based</small></label>
+<label class="check"><input type="checkbox" name="want_font" value="oui"> <b>A punch dispenser?</b>&nbsp;<small style="font-weight:400;color:var(--muted)">€60 — one unit only, book it early</small></label>
 <label for="autre" style="margin-top:.7rem">Anything else?</label>
-<input id="autre" name="autre" placeholder="Ice, tableware, décor… just ask">
+<input id="autre" name="autre" placeholder="Punch, ice, tableware, décor… just ask">
 </div></fieldset>
 
       <div class="row">
@@ -106,7 +110,7 @@
       <button class="btn btn--grad" type="submit">Send my request</button>
       <p style="text-align:center;color:var(--muted);font-size:.85rem;margin-top:.8rem">
         Ou directement : <a href="tel:+33771106710">07 71 10 67 10</a> ·
-        <a href="https://wa.me/33771106710">WhatsApp</a> · <a href="mailto:aperoloc@gmail.com">aperoloc@gmail.com</a>
+        <a href="https://wa.me/33771106710">WhatsApp</a> · <a href="mailto:contact@aperoloc.fr">contact@aperoloc.fr</a>
       </p>
     </form>
   </div>
