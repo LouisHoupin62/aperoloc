@@ -4,3 +4,9 @@ _auth*.log
 admin_password_initial.txt
 .wrangler/
 login_url.txt
+plateforme/*.html
+plateforme/*.jsonl
+plateforme/tail*.log
+plateforme/dev.log
+plateforme/cookies.txt
+plateforme/login*.log
